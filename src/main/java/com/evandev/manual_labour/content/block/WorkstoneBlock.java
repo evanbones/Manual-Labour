@@ -40,6 +40,7 @@ import com.evandev.manual_labour.Constants;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionResult;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
@@ -94,7 +95,7 @@ public class WorkstoneBlock extends BaseEntityBlock implements SimpleWaterlogged
             return ItemInteractionResult.SUCCESS;
         }
 
-        if (workstone.canAddItem(mainHandStack)) {
+        if (!(player instanceof FakePlayer) && workstone.canAddItem(mainHandStack)) {
             if (level.isClientSide) return ItemInteractionResult.CONSUME;
             ItemStack remainderStack = workstone.addItem(player.getAbilities().instabuild ? mainHandStack.copy() : mainHandStack);
             if (!player.isCreative()) player.setItemSlot(EquipmentSlot.MAINHAND, remainderStack);

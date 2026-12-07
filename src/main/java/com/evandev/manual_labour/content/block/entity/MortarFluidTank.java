@@ -186,7 +186,7 @@ public class MortarFluidTank {
     }
 
     public boolean hasInputFluid(SizedFluidIngredient ingredient) {
-        for (Segment segment : inputSegments) {
+        for (Segment segment : ingredientSegments()) {
             FluidStack fluid = segment.getTank().getFluid();
             if (!fluid.isEmpty() && ingredient.test(fluid) && fluid.getAmount() >= ingredient.amount()) return true;
         }
@@ -194,13 +194,20 @@ public class MortarFluidTank {
     }
 
     public void drainInput(SizedFluidIngredient ingredient, IFluidHandler.FluidAction action) {
-        for (Segment segment : inputSegments) {
+        for (Segment segment : ingredientSegments()) {
             FluidStack fluid = segment.getTank().getFluid();
             if (!fluid.isEmpty() && ingredient.test(fluid) && fluid.getAmount() >= ingredient.amount()) {
                 segment.getTank().drain(ingredient.amount(), action);
                 return;
             }
         }
+    }
+
+    private List<Segment> ingredientSegments() {
+        List<Segment> ordered = new ArrayList<>(inputSegments.size() + outputSegments.size());
+        ordered.addAll(inputSegments);
+        ordered.addAll(outputSegments);
+        return ordered;
     }
 
     public int fillOutput(FluidStack resource, IFluidHandler.FluidAction action) {

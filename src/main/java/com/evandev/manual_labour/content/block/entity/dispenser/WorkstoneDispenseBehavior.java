@@ -30,7 +30,7 @@ public class WorkstoneDispenseBehavior extends OptionalDispenseItemBehavior {
                     return true;
                 }
             } else {
-                if (workstone.canAddItem(stack)) {
+                if (workstone.hasAnyRecipeFor(stack) && workstone.canAddItem(stack)) {
                     ItemStack singleItem = stack.split(1);
                     ItemStack remainder = workstone.addItem(singleItem);
                     if (remainder.isEmpty()) {

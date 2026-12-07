@@ -1,6 +1,7 @@
 package com.evandev.manual_labour.compat.create.impl.millstone;
 
 import com.mojang.serialization.MapCodec;
+import com.simibubi.create.api.equipment.goggles.IProxyHoveringInformation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -30,7 +31,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class MillstoneStructuralBlock extends DirectionalBlock {
+public class MillstoneStructuralBlock extends DirectionalBlock implements IProxyHoveringInformation {
     public static final BooleanProperty CORNER = BooleanProperty.create("corner");
     public static final MapCodec<MillstoneStructuralBlock> CODEC = simpleCodec(MillstoneStructuralBlock::new);
 
@@ -45,6 +46,12 @@ public class MillstoneStructuralBlock extends DirectionalBlock {
     }
 
     @Nullable
+    @Override
+    public BlockPos getInformationSource(Level level, BlockPos pos, BlockState state) {
+        BlockPos master = getMaster(level, pos, state);
+        return master == null ? pos : master;
+    }
+
     public static BlockPos getMaster(BlockGetter level, BlockPos pos, BlockState state) {
         int hopsRemaining = MAX_CHAIN_HOPS;
         BlockPos.MutableBlockPos cursor = pos.mutable();

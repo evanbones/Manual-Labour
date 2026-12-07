@@ -3,6 +3,7 @@ package com.evandev.manual_labour.compat.create.impl.millstone.client;
 import com.simibubi.create.AllSoundEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -19,12 +20,14 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
+import java.lang.ref.WeakReference;
 import java.util.HashMap;
 import java.util.Map;
 
 public class MillstoneEffects {
     private static final Map<Item, Vector3f> AVERAGE_COLORS = new HashMap<>();
     private static final Map<BlockPos, MillstoneLoopSound> LOOPS = new HashMap<>();
+    private static WeakReference<Level> loopsLevel = new WeakReference<>(null);
 
     private static final double SEAM_Y_OFFSET = 0.53;
     private static final double RIM_MIN = 1.30;
@@ -65,12 +68,17 @@ public class MillstoneEffects {
     private static final double TAU = Math.PI * 2.0;
 
     public static void tick(Level level, BlockPos controllerPos, ItemStack grinding, float speed) {
+        if (loopsLevel.get() != level) {
+            LOOPS.clear();
+            loopsLevel = new WeakReference<>(level);
+        }
         BlockPos key = controllerPos.immutable();
         MillstoneLoopSound loop = LOOPS.get(key);
-        if (loop == null || loop.isStopped()) {
+        SoundManager sounds = Minecraft.getInstance().getSoundManager();
+        if (loop == null || loop.isStopped() || !sounds.isActive(loop)) {
             MillstoneLoopSound replacement = new MillstoneLoopSound(key);
             LOOPS.put(key, replacement);
-            Minecraft.getInstance().getSoundManager().play(replacement);
+            sounds.play(replacement);
         }
 
         RandomSource random = level.getRandom();

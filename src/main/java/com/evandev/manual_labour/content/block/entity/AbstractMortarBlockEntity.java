@@ -183,12 +183,15 @@ public abstract class AbstractMortarBlockEntity extends SyncedBlockEntity {
             heldDurationTicks = 0;
             processingStartGameTime = level.getGameTime();
             processingDuration = Math.max(1, activeProcess.processingTime());
-            holdGraceTicks = HOLD_GRACE_TICKS;
             notifyUpdate();
             return;
         }
 
         cancelHold();
+    }
+
+    public boolean hasProcess(boolean grinding) {
+        return (grinding ? findGrindingProcess() : findMixingProcess()).isPresent();
     }
 
     private Optional<MortarProcess> findGrindingProcess() {

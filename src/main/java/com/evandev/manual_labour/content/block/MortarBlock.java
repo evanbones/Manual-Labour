@@ -1,5 +1,6 @@
 package com.evandev.manual_labour.content.block;
 
+import com.evandev.manual_labour.Constants;
 import com.evandev.manual_labour.content.block.entity.AbstractMortarBlockEntity;
 import com.evandev.manual_labour.content.block.entity.MortarFluidTank;
 import com.evandev.manual_labour.content.block.entity.MortarFluidTransfer;
@@ -39,6 +40,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.util.TriState;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -125,16 +130,21 @@ public class MortarBlock extends BaseEntityBlock implements SimpleWaterloggedBlo
         if (player.isShiftKeyDown() && !decorativeTool.isEmpty()) {
             if (level.isClientSide) return ItemInteractionResult.CONSUME;
             ItemStack removedTool = mortar.removeDecorativeTool();
-            if (!player.isCreative()) player.getInventory().add(removedTool);
+            if (!player.isCreative()) player.getInventory().placeItemBackInInventory(removedTool);
             return ItemInteractionResult.SUCCESS;
         }
 
         if (!decorativeTool.isEmpty() && (decorativeTool.is(ModTags.Items.PESTLES) || decorativeTool.is(ModTags.Items.LADLES))) {
             if (level.isClientSide) return ItemInteractionResult.CONSUME;
-            boolean success = decorativeTool.is(ModTags.Items.PESTLES)
+            boolean grinding = decorativeTool.is(ModTags.Items.PESTLES);
+            boolean success = grinding
                     ? mortar.startOrContinueGrind(player, decorativeTool)
                     : mortar.startOrContinueMix(player, decorativeTool);
-            return success ? ItemInteractionResult.SUCCESS : ItemInteractionResult.CONSUME;
+            if (success) return ItemInteractionResult.SUCCESS;
+            if (!mortar.isProcessing() && !mortar.hasProcess(grinding) && mortar.removeAllItems(player)) {
+                return ItemInteractionResult.SUCCESS;
+            }
+            return ItemInteractionResult.CONSUME;
         }
 
         if (!mortar.hasItem()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
@@ -178,6 +188,22 @@ public class MortarBlock extends BaseEntityBlock implements SimpleWaterloggedBlo
             level.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
         return super.updateShape(state, facing, facingState, level, currentPos, facingPos);
+    }
+
+    @EventBusSubscriber(modid = Constants.MOD_ID)
+    public static class SneakUseEvent {
+        @SubscribeEvent
+        public static void onSneakUse(PlayerInteractEvent.RightClickBlock event) {
+            if (event.getHand() != InteractionHand.MAIN_HAND) return;
+            Player player = event.getEntity();
+            if (!player.isSecondaryUseActive()) return;
+            if (!(event.getLevel().getBlockEntity(event.getPos()) instanceof AbstractMortarBlockEntity mortar)) return;
+            ItemStack held = player.getMainHandItem();
+            boolean tool = held.is(ModTags.Items.PESTLES) || held.is(ModTags.Items.LADLES);
+            if (tool || (held.isEmpty() && !mortar.getDecorativeTool().isEmpty())) {
+                event.setUseBlock(TriState.TRUE);
+            }
+        }
     }
 
     @Override

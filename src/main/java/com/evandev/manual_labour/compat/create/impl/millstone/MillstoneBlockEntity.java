@@ -127,11 +127,26 @@ public class MillstoneBlockEntity extends KineticBlockEntity {
         millstone.sendData();
     }
 
+    private static boolean standsOn(Level level, BlockPos masterPos, Entity entity) {
+        BlockPos on = entity.getOnPos();
+        BlockState state = level.getBlockState(on);
+        if (state.getBlock() instanceof MillstoneBlock) {
+            return on.equals(masterPos);
+        }
+        if (state.getBlock() instanceof MillstoneStructuralBlock) {
+            return masterPos.equals(MillstoneStructuralBlock.getMaster(level, on, state));
+        }
+        return false;
+    }
+
     public static void turnEntity(Level level, BlockPos masterPos, BlockPos standingPos, Entity entity) {
         if (!entity.onGround() || entity.getDeltaMovement().y > 0.0) {
             return;
         }
         if (entity.getY() < standingPos.getY() + 0.95) {
+            return;
+        }
+        if (!standsOn(level, masterPos, entity)) {
             return;
         }
         if (!(level.getBlockEntity(masterPos) instanceof MillstoneBlockEntity millstone)) {
