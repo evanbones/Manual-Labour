@@ -79,6 +79,9 @@ public class MillstoneBlock extends KineticBlock implements IBE<MillstoneBlockEn
         if (millstone == null) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
+        if (MillstoneHitchEntity.tryHitch(millstone, player)) {
+            return ItemInteractionResult.SUCCESS;
+        }
         ItemInteractionResult insertion = millstone.insertByHand(player, hand, stack);
         if (insertion.consumesAction()) {
             return insertion;

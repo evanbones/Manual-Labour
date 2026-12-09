@@ -44,6 +44,7 @@ public class MillstoneBlockEntity extends KineticBlockEntity {
     public static final float BASE_SPEED = 256.0F;
     public static final float SPEED_LIMIT = 64.0F;
     public static final float STRESS_IMPACT = 16.0F;
+    private static final int ANIMAL_DRIVE_TIMEOUT = 5;
 
     public ItemStackHandler inputInv;
     public ItemStackHandler outputInv;
@@ -53,6 +54,9 @@ public class MillstoneBlockEntity extends KineticBlockEntity {
     public float prevAngle;
     private MillingRecipe lastRecipe;
     private ItemStack grindingStack = ItemStack.EMPTY;
+    private float animalSpeed;
+    private long animalSpeedTime;
+    private float animalProgress;
 
     public MillstoneBlockEntity(BlockPos pos, BlockState state) {
         super(CreateContent.MILLSTONE_BE.get(), pos, state);
@@ -62,6 +66,9 @@ public class MillstoneBlockEntity extends KineticBlockEntity {
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, MillstoneBlockEntity millstone) {
+        if (millstone.animalSpeed != 0.0F && level.getGameTime() - millstone.animalSpeedTime > ANIMAL_DRIVE_TIMEOUT) {
+            millstone.driveByAnimal(0.0F);
+        }
         float speed = millstone.rotorSpeed();
         AABB topVolume = new AABB(pos).inflate(1.5, 0.5, 1.5).move(0.0, 0.5, 0.0);
         for (Entity entity : level.getEntities((Entity) null, topVolume, Entity::isAlive)) {
@@ -81,19 +88,12 @@ public class MillstoneBlockEntity extends KineticBlockEntity {
             return;
         }
 
-        boolean outputFull = true;
-        for (int slot = 0; slot < millstone.outputInv.getSlots(); slot++) {
-            if (millstone.outputInv.getStackInSlot(slot).getCount() < millstone.outputInv.getSlotLimit(slot)) {
-                outputFull = false;
-                break;
-            }
-        }
-        if (outputFull) {
+        if (millstone.isOutputFull()) {
             return;
         }
 
         if (millstone.timer > 0) {
-            millstone.timer -= millstone.getProcessingSpeed();
+            millstone.timer -= millstone.processingStep();
             millstone.setGrindingStack(millstone.inputInv.getStackInSlot(0).copyWithCount(1));
             if (millstone.timer <= 0) {
                 millstone.process(level);
@@ -200,6 +200,49 @@ public class MillstoneBlockEntity extends KineticBlockEntity {
 
     public int getProcessingSpeed() {
         return Mth.clamp((int) Math.abs(getSpeed() / 16.0F), 1, 512);
+    }
+
+    @Override
+    public float getSpeed() {
+        float speed = super.getSpeed();
+        return speed == 0.0F ? animalSpeed : speed;
+    }
+
+    public void driveByAnimal(float rpm) {
+        if (level == null) {
+            return;
+        }
+        animalSpeedTime = level.getGameTime();
+        if (animalSpeed != rpm) {
+            animalSpeed = rpm;
+            sendData();
+        }
+    }
+
+    public boolean wantsTurning() {
+        if (getTheoreticalSpeed() != 0.0F) {
+            return false;
+        }
+        return (timer > 0 || !inputInv.getStackInSlot(0).isEmpty()) && !isOutputFull();
+    }
+
+    private boolean isOutputFull() {
+        for (int slot = 0; slot < outputInv.getSlots(); slot++) {
+            if (outputInv.getStackInSlot(slot).getCount() < outputInv.getSlotLimit(slot)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private int processingStep() {
+        if (super.getSpeed() != 0.0F) {
+            return getProcessingSpeed();
+        }
+        animalProgress += Math.abs(animalSpeed) / 16.0F;
+        int whole = (int) animalProgress;
+        animalProgress -= whole;
+        return whole;
     }
 
     @Override
@@ -448,6 +491,9 @@ public class MillstoneBlockEntity extends KineticBlockEntity {
         if (!grindingStack.isEmpty()) {
             tag.put("Grinding", grindingStack.save(registries));
         }
+        if (clientPacket && animalSpeed != 0.0F) {
+            tag.putFloat("AnimalSpeed", animalSpeed);
+        }
     }
 
     @Override
@@ -461,6 +507,9 @@ public class MillstoneBlockEntity extends KineticBlockEntity {
             outputInv.deserializeNBT(registries, tag.getCompound("OutputInventory"));
         }
         grindingStack = tag.contains("Grinding") ? ItemStack.parseOptional(registries, tag.getCompound("Grinding")) : ItemStack.EMPTY;
+        if (clientPacket) {
+            animalSpeed = tag.getFloat("AnimalSpeed");
+        }
     }
 
     private class MillstoneInventoryHandler extends CombinedInvWrapper {

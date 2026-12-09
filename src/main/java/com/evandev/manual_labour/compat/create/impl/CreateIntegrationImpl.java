@@ -48,7 +48,9 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
@@ -64,6 +66,7 @@ public class CreateIntegrationImpl implements CreateIntegration {
 
     public CreateIntegrationImpl() {
         NeoForge.EVENT_BUS.addListener(LevelTickEvent.Post.class, LadleBasinInteraction::onLevelTick);
+        NeoForge.EVENT_BUS.addListener(PlayerInteractEvent.EntityInteract.class, MillstoneHitchEntity::onEntityInteract);
     }
 
     @Nullable
@@ -100,6 +103,11 @@ public class CreateIntegrationImpl implements CreateIntegration {
             case HEATED -> HeatLevel.KINDLED;
             case SUPERHEATED -> HeatLevel.SEETHING;
         };
+    }
+
+    @Override
+    public void registerDataMaps(RegisterDataMapTypesEvent event) {
+        event.register(MillstoneTurner.DATA_MAP);
     }
 
     @Override

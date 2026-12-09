@@ -26,6 +26,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.fluids.FluidActionResult;
@@ -65,6 +66,9 @@ public interface CreateIntegration {
     }
 
     default void addCreativeTabItems(BuildCreativeModeTabContentsEvent event) {
+    }
+
+    default void registerDataMaps(RegisterDataMapTypesEvent event) {
     }
 
     default void registerCapabilities(RegisterCapabilitiesEvent event) {

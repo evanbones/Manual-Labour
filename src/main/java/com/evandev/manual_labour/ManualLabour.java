@@ -28,6 +28,7 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
 @Mod(Constants.MOD_ID)
 @EventBusSubscriber(modid = Constants.MOD_ID)
@@ -47,6 +48,8 @@ public class ManualLabour {
         ModRecipeSerializers.RECIPE_SERIALIZERS.register(modEventBus);
         ModDataComponents.DATA_COMPONENTS.register(modEventBus);
         ModSounds.SOUNDS.register(modEventBus);
+        ModEntities.ENTITY_TYPES.register(modEventBus);
+        ModCriteria.TRIGGERS.register(modEventBus);
 
         CreateCompat.get().registerContent();
 
@@ -74,6 +77,11 @@ public class ManualLabour {
         );
 
         CreateCompat.get().registerCapabilities(event);
+    }
+
+    @SubscribeEvent
+    public static void registerDataMaps(RegisterDataMapTypesEvent event) {
+        CreateCompat.get().registerDataMaps(event);
     }
 
     @SubscribeEvent

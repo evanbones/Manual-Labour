@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.8.0] - 2026-12-08
+
+### Added
+
+- Animals on a lead can be hitched to a Millstone to turn it slowly, at a speed that depends on the animal
+  (`manual_labour:millstone_turners` entity data map).
+- `manual_labour:hitch_millstone` advancement trigger.
+
 ## [2.7.0] - 2026-12-06
 
 ### Added

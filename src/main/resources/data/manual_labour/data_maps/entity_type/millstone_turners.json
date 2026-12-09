@@ -1,0 +1,46 @@
+{
+  "values": {
+    "minecraft:horse": {
+      "speed": 8.0
+    },
+    "minecraft:skeleton_horse": {
+      "speed": 8.0
+    },
+    "minecraft:zombie_horse": {
+      "speed": 8.0
+    },
+    "minecraft:donkey": {
+      "speed": 10.0
+    },
+    "minecraft:mule": {
+      "speed": 12.0
+    },
+    "minecraft:camel": {
+      "speed": 10.0
+    },
+    "minecraft:llama": {
+      "speed": 6.0
+    },
+    "minecraft:trader_llama": {
+      "speed": 6.0
+    },
+    "minecraft:cow": {
+      "speed": 6.0
+    },
+    "minecraft:mooshroom": {
+      "speed": 6.0
+    },
+    "minecraft:goat": {
+      "speed": 4.0
+    },
+    "minecraft:wolf": {
+      "speed": 4.0
+    },
+    "minecraft:sheep": {
+      "speed": 3.0
+    },
+    "minecraft:pig": {
+      "speed": 3.0
+    }
+  }
+}

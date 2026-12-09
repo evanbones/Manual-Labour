@@ -2,7 +2,10 @@ package com.evandev.manual_labour.compat.create.impl.millstone;
 
 import com.evandev.manual_labour.registry.ModBlockEntities;
 import com.evandev.manual_labour.registry.ModBlocks;
+import com.evandev.manual_labour.registry.ModEntities;
 import com.evandev.manual_labour.registry.ModItems;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -29,6 +32,12 @@ public final class CreateContent {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MillstoneBlockEntity>> MILLSTONE_BE =
             ModBlockEntities.BLOCK_ENTITIES.register("millstone",
                     () -> BlockEntityType.Builder.of(MillstoneBlockEntity::new, MILLSTONE.get()).build(null));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<MillstoneHitchEntity>> MILLSTONE_HITCH =
+            ModEntities.ENTITY_TYPES.register("millstone_hitch",
+                    () -> EntityType.Builder.<MillstoneHitchEntity>of(MillstoneHitchEntity::new, MobCategory.MISC)
+                            .sized(0.25F, 0.25F).noSummon().clientTrackingRange(10).updateInterval(Integer.MAX_VALUE)
+                            .build("millstone_hitch"));
 
     public static void register() {
     }

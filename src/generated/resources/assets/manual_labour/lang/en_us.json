@@ -61,6 +61,7 @@
   "config.manual_labour.option.workstone_stamina_cost.tooltip": "Modest Meals stamina spent on each Workstone hit, in half-bolts. Out of stamina, the Workstone can't be worked. Set to 0 to disable.",
   "config.manual_labour.requires_create": "Requires the Create mod, which is not installed.",
   "config.manual_labour.title": "Manual Labour Config",
+  "entity.manual_labour.millstone_hitch": "Millstone Hitch",
   "item.manual_labour.copper_hammer": "Copper Hammer",
   "item.manual_labour.diamond_hammer": "Diamond Hammer",
   "item.manual_labour.electrum_hammer": "Electrum Hammer",
