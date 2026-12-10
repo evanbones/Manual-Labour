@@ -31,6 +31,7 @@ import java.util.List;
 public class MillstoneHitchEntity extends Entity {
     private static final double HITCH_RANGE = 7.0;
     private static final double RING_GAP = 0.9;
+    private static final double CORNER_CLEARANCE = 0.25;
     private static final double RING_TOLERANCE = 0.75;
     private static final float DEGREES_PER_RPM = 0.3F;
     private static final float TURN_RATE = 20.0F;
@@ -96,6 +97,13 @@ public class MillstoneHitchEntity extends Entity {
         return hitches.isEmpty() ? null : hitches.getFirst();
     }
 
+    private static double ringRadius(Mob mob) {
+        double halfWidth = mob.getBbWidth() / 2.0;
+        double edgeRadius = 1.5 + RING_GAP + halfWidth;
+        double cornerRadius = Math.sqrt(2.0) * (1.5 + halfWidth) + CORNER_CLEARANCE;
+        return Math.max(edgeRadius, cornerRadius);
+    }
+
     private static double angleAround(double centerX, double centerZ, Vec3 position) {
         return Mth.atan2(position.z - centerZ, position.x - centerX);
     }
@@ -145,7 +153,7 @@ public class MillstoneHitchEntity extends Entity {
             return 0.0F;
         }
 
-        double radius = 1.5 + RING_GAP + mob.getBbWidth() / 2.0;
+        double radius = ringRadius(mob);
         Vec3 offset = new Vec3(mob.getX() - getX(), 0.0, mob.getZ() - getZ());
         double distance = offset.length();
         Vec3 onRing = distance < 1.0E-3 ? new Vec3(radius, 0.0, 0.0) : offset.scale(radius / distance);
