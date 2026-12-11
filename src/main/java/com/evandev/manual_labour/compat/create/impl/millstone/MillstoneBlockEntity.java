@@ -1,10 +1,13 @@
 package com.evandev.manual_labour.compat.create.impl.millstone;
 
+import com.evandev.manual_labour.Constants;
 import com.evandev.manual_labour.compat.create.impl.millstone.client.MillstoneEffects;
 import com.evandev.manual_labour.config.ModConfig;
 import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.millstone.MillingRecipe;
+import com.simibubi.create.foundation.utility.CreateLang;
+import net.createmod.catnip.lang.LangBuilder;
 import net.createmod.catnip.math.VecHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -251,6 +254,15 @@ public class MillstoneBlockEntity extends KineticBlockEntity {
         if (isOverspeed()) {
             tooltip.add(Component.literal("    ")
                     .append(Component.translatable("manual_labour.millstone.too_fast").withStyle(ChatFormatting.RED)));
+            added = true;
+        }
+        ItemStack milling = inputInv.getStackInSlot(0);
+        if (!milling.isEmpty()) {
+            new LangBuilder(Constants.MOD_ID).translate("gui.goggles.millstone_milling").forGoggles(tooltip);
+            CreateLang.text("")
+                    .add(Component.translatable(milling.getDescriptionId()).withStyle(ChatFormatting.GRAY))
+                    .add(CreateLang.text(" x" + milling.getCount()).style(ChatFormatting.GREEN))
+                    .forGoggles(tooltip, 1);
             added = true;
         }
         return added;

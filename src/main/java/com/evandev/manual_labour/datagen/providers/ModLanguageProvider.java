@@ -24,6 +24,7 @@ public class ModLanguageProvider extends LanguageProvider {
     @Override
     protected void addTranslations() {
         add("config.manual_labour.title", "Manual Labour Config");
+        add("manual_labour.gui.goggles.millstone_milling", "Milling:");
         add("manual_labour.gui.goggles.mortar_contents", "Mortar Contents:");
         add("config.manual_labour.category.workstone", "Workstone");
         add("config.manual_labour.option.workstone_hammer_cooldown_ticks", "Workstone Hammer Cooldown (Ticks)");

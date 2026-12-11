@@ -1,3 +1,3 @@
-### Fixed
+### Added
 
-- Fixed animals getting caught on the corner of millstones.
+- Engineer's Goggles show what a Millstone is milling.
