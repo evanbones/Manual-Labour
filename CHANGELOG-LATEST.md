@@ -1,3 +1,3 @@
-### Added
+### Fixed
 
-- Engineer's Goggles show what a Millstone is milling.
+- Millstone runners and the shafts above them line up the same way on every block.

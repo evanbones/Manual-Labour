@@ -97,7 +97,13 @@ public class MillstoneBlock extends KineticBlock implements IBE<MillstoneBlockEn
         if (axis != Direction.Axis.Y || level == null || !(kinetic.getBlockState().getBlock() instanceof ShaftBlock)) {
             return false;
         }
-        return level.getBlockState(kinetic.getBlockPos().below()).getBlock() instanceof MillstoneBlock;
+        BlockPos.MutableBlockPos pos = kinetic.getBlockPos().mutable();
+        for (int i = 0; i < 32; i++) {
+            Block below = level.getBlockState(pos.move(Direction.DOWN)).getBlock();
+            if (below instanceof MillstoneBlock) return true;
+            if (!(below instanceof ShaftBlock)) return false;
+        }
+        return false;
     }
 
     @Nullable
