@@ -1,3 +1,7 @@
+### Added
+
+- Option to brew potions in the Mortar with Create's automatic brewing recipes. Off by default.
+
 ### Fixed
 
-- Millstone runners and the shafts above them line up the same way on every block.
+- Items floating in a Mortar no longer disappear behind the fluid.

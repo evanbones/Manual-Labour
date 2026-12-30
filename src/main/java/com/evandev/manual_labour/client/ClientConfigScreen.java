@@ -67,6 +67,8 @@ public class ClientConfigScreen {
                         () -> ModConfig.get().useCreateCrushingRecipes, val -> ModConfig.get().useCreateCrushingRecipes = val))
                 .option(createBoolOption("use_create_mixing_recipes", true, CREATE,
                         () -> ModConfig.get().useCreateMixingRecipes, val -> ModConfig.get().useCreateMixingRecipes = val))
+                .option(createBoolOption("use_create_brewing_recipes", false, CREATE,
+                        () -> ModConfig.get().useCreateBrewingRecipes, val -> ModConfig.get().useCreateBrewingRecipes = val))
                 .option(createBoolOption("use_create_deploying_recipes", true, CREATE,
                         () -> ModConfig.get().useCreateDeployingRecipes, val -> ModConfig.get().useCreateDeployingRecipes = val))
                 .option(createBoolOption("use_create_pressing_recipes", true, CREATE,

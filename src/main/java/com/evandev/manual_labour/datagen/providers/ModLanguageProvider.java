@@ -61,6 +61,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("config.manual_labour.option.use_create_crushing_recipes.tooltip", "Let the Mortar grind items using Create's Crushing Wheel recipes as a fallback when no Manual Labour grinding recipe matches. Disable to rely only on hand-authored mortar_grinding recipes.");
         add("config.manual_labour.option.use_create_mixing_recipes", "Use Create Mixing Recipes");
         add("config.manual_labour.option.use_create_mixing_recipes.tooltip", "Let the Mortar mix ingredients using Create's Mechanical Mixer recipes as a fallback when no Manual Labour mixing recipe matches. Disable to rely only on hand-authored mortar_mixing recipes.");
+        add("config.manual_labour.option.use_create_brewing_recipes", "Use Create Brewing Recipes");
+        add("config.manual_labour.option.use_create_brewing_recipes.tooltip", "Let the Mortar brew potions using Create's automatic brewing recipes.");
         add("config.manual_labour.option.use_create_deploying_recipes", "Use Create Deploying Recipes");
         add("config.manual_labour.option.use_create_deploying_recipes.tooltip", "Let the Workstone complete Create's Deployer steps within Sequenced Assembly recipes as a fallback when no Manual Labour workstone recipe matches.");
         add("config.manual_labour.option.use_create_pressing_recipes", "Use Create Pressing Recipes");

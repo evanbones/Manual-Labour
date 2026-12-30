@@ -242,7 +242,7 @@ public class MortarRenderer implements BlockEntityRenderer<AbstractMortarBlockEn
             xMax += Mth.clamp(units / totalUnits, 0.0F, 1.0F) * (mortar.getFluidMaxX() - mortar.getFluidMinX());
             NeoForgeCatnipServices.FLUID_RENDERER.renderFluidBox(segment.getRenderedFluid(),
                     xMin, mortar.getFluidMinY(), mortar.getFluidMinX(), xMax, fluidY, mortar.getFluidMaxX(),
-                    buffer, poseStack, packedLight, false, false);
+                    LateFluidBuffer.forFluid(buffer, segment.getRenderedFluid()), poseStack, packedLight, false, false);
 
             xMin = xMax;
         }

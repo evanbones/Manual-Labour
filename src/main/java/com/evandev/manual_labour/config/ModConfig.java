@@ -52,6 +52,9 @@ public class ModConfig {
     @SerializedName("use_create_mixing_recipes")
     public boolean useCreateMixingRecipes = true;
 
+    @SerializedName("use_create_brewing_recipes")
+    public boolean useCreateBrewingRecipes = false;
+
     @SerializedName("use_create_deploying_recipes")
     public boolean useCreateDeployingRecipes = true;
 

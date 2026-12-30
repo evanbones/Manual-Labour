@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.9.0] - 2026-12-29
+
+### Added
+
+- Option to brew potions in the Mortar with Create's automatic brewing recipes. Off by default.
+
+### Fixed
+
+- Items floating in a Mortar no longer disappear behind the fluid.
+
 ## [2.8.3] - 2026-12-18
 
 ### Fixed

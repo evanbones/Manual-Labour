@@ -2,6 +2,8 @@ package com.evandev.manual_labour.recipe;
 
 import com.evandev.manual_labour.foundation.recipe.HeatCondition;
 import com.evandev.manual_labour.foundation.recipe.ProcessingOutput;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -30,6 +32,9 @@ public interface MortarProcess {
 
     default HeatCondition heatRequirement() {
         return HeatCondition.NONE;
+    }
+
+    default void onCompleted(ServerLevel level, BlockPos pos) {
     }
 
     record OwnGrindingProcess(MortarGrindingRecipe recipe) implements MortarProcess {

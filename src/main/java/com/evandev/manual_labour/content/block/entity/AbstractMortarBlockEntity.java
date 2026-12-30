@@ -169,6 +169,7 @@ public abstract class AbstractMortarBlockEntity extends SyncedBlockEntity {
 
         ejectOutputs(process.rollResults(level.random));
         acceptFluidOutputs(process, false);
+        if (level instanceof ServerLevel server) process.onCompleted(server, worldPosition);
 
         if (!level.isClientSide && player != null && !tool.isEmpty() && level instanceof ServerLevel serverLevel) {
             tool.hurtAndBreak(1, serverLevel, player, item -> {

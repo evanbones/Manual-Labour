@@ -106,6 +106,9 @@ public class ManualLabourJeiPlugin implements IModPlugin {
         manager.getAllRecipesFor(ModRecipeTypes.MORTAR_MIXING.get())
                 .forEach(r -> recipes.add(new RecipeHolder<>(r.id(), r.value())));
         CreateCompat.get().addMortarMixingRecipes(manager, recipes);
+        if (Minecraft.getInstance().level != null) {
+            CreateCompat.get().addMortarBrewingRecipes(Minecraft.getInstance().level, recipes);
+        }
         return recipes;
     }
 

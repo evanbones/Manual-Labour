@@ -12,6 +12,7 @@ import com.evandev.manual_labour.recipe.WorkstoneProcess;
 import com.evandev.manual_labour.registry.ModRecipeTypes;
 import com.simibubi.create.*;
 import com.simibubi.create.api.stress.BlockStressValues;
+import com.simibubi.create.content.fluids.potion.PotionMixingRecipes;
 import com.simibubi.create.content.fluids.transfer.GenericItemEmptying;
 import com.simibubi.create.content.fluids.transfer.GenericItemFilling;
 import com.simibubi.create.content.kinetics.crusher.AbstractCrushingRecipe;
@@ -272,6 +273,15 @@ public class CreateIntegrationImpl implements CreateIntegration {
     }
 
     @Override
+    public void addMortarBrewingRecipes(Level level, List<RecipeHolder<Recipe<?>>> out) {
+        if (!ModConfig.get().useCreateBrewingRecipes) return;
+
+        PotionMixingRecipes.createRecipes(level).forEach(r -> {
+            if (!ManualProcessingExclusions.isExcluded(r.id())) out.add(new RecipeHolder<>(r.id(), r.value()));
+        });
+    }
+
+    @Override
     public Optional<MortarProcess> describeMortarRecipe(Recipe<?> recipe) {
         if (recipe instanceof AbstractCrushingRecipe || recipe instanceof MixingRecipe) {
             return Optional.of(new CreateMortarProcess((ProcessingRecipe<?, ?>) recipe));
@@ -281,12 +291,30 @@ public class CreateIntegrationImpl implements CreateIntegration {
 
     @Override
     public Optional<MortarProcess> findMortarMixing(Level level, HeatCondition availableHeat, Predicate<MortarProcess> canRun) {
+        if (ModConfig.get().useCreateBrewingRecipes) {
+            Optional<MortarProcess> brewing = findMortarBrewing(level, availableHeat, canRun);
+            if (brewing.isPresent()) return brewing;
+        }
         if (!ModConfig.get().useCreateMixingRecipes) return Optional.empty();
 
         HeatLevel heat = asBlazeBurnerHeat(availableHeat);
         List<RecipeHolder<MixingRecipe>> mixingRecipes =
                 level.getRecipeManager().getAllRecipesFor(AllRecipeTypes.MIXING.<RecipeInput, MixingRecipe>getType());
         for (RecipeHolder<MixingRecipe> holder : mixingRecipes) {
+            MixingRecipe recipe = holder.value();
+            if (!recipe.getRequiredHeat().testBlazeBurner(heat)) continue;
+            if (ManualProcessingExclusions.isExcluded(holder.id())) continue;
+
+            MortarProcess process = new CreateMortarProcess(recipe);
+            if (canRun.test(process)) return Optional.of(process);
+        }
+
+        return Optional.empty();
+    }
+
+    private static Optional<MortarProcess> findMortarBrewing(Level level, HeatCondition availableHeat, Predicate<MortarProcess> canRun) {
+        HeatLevel heat = asBlazeBurnerHeat(availableHeat);
+        for (RecipeHolder<MixingRecipe> holder : PotionMixingRecipes.createRecipes(level)) {
             MixingRecipe recipe = holder.value();
             if (!recipe.getRequiredHeat().testBlazeBurner(heat)) continue;
             if (ManualProcessingExclusions.isExcluded(holder.id())) continue;

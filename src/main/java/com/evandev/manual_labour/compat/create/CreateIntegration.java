@@ -108,6 +108,9 @@ public interface CreateIntegration {
     default void addMortarGrindingRecipes(RecipeManager manager, List<RecipeHolder<Recipe<?>>> out) {
     }
 
+    default void addMortarBrewingRecipes(Level level, List<RecipeHolder<Recipe<?>>> out) {
+    }
+
     default void addMortarMixingRecipes(RecipeManager manager, List<RecipeHolder<Recipe<?>>> out) {
     }
 
